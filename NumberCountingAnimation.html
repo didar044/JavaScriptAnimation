@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Number Counter Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #f5f5f5;
+    }
+
+    .counter-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 60px;
+      margin: 0;
+      color: #4CAF50;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="counter-box">
+    <h3>Total Logins</h3>
+    <h1 id="counter" data-target="1245">0</h1>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const counter = document.getElementById("counter");
+        const target = +counter.getAttribute("data-target");
+        let count = 0;
+
+        const updateCounter = () => {
+            const speed = 10; // smaller is faster
+            const increment = Math.ceil(target / 100);
+
+            if (count < target) {
+                count += increment;
+                counter.innerText = count > target ? target : count;
+                setTimeout(updateCounter, speed);
+            } else {
+                counter.innerText = target;
+            }
+        };
+
+        updateCounter();
+    });
+  </script>
+
+</body>
+</html>

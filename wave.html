@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Water Ripple Effect</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #002233; /* Pond-like color */
+      position: relative;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      padding-top: 40vh;
+      font-size: 3em;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="content">🌊 Cursor Ripples Like Water</div>
+  <canvas id="rippleCanvas"></canvas>
+
+  <script>
+    const canvas = document.getElementById('rippleCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const ripples = [];
+
+    document.addEventListener('mousemove', (e) => {
+      createRipple(e.clientX, e.clientY);
+    });
+
+    function createRipple(x, y) {
+      ripples.push({
+        x: x,
+        y: y,
+        radius: 0,
+        opacity: 0.5
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < ripples.length; i++) {
+        const ripple = ripples[i];
+        ctx.beginPath();
+        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(0, 255, 255, ${ripple.opacity})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ripple.radius += 1.5;
+        ripple.opacity -= 0.008;
+
+        if (ripple.opacity <= 0) {
+          ripples.splice(i, 1);
+          i--;
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

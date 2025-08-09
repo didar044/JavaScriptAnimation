@@ -1,0 +1,41 @@
+<style>
+.alertBox1 {
+    position: fixed;
+    top: 20px;
+    right: -300px; 
+    background: #4caf50;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: right 0.5s ease, opacity 0.5s ease;
+    z-index: 9999;
+}
+
+.alertBox1.show {
+    right: 200px; 
+    opacity: 1;
+}
+
+.alertBox1.hide {
+    right: -300px; 
+    opacity: 0;
+}
+</style>
+
+<div class="alertBox1" id="alertBox">
+    ✅ This is a success message!
+</div>
+
+<script>
+const alertBox = document.getElementById("alertBox");
+setTimeout(() => {
+    alertBox.classList.add("show");
+}, 100);
+setTimeout(() => {
+    alertBox.classList.remove("show");
+    alertBox.classList.add("hide");
+}, 2000);
+
+</script>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page with News Ticker</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('pexels-photo-122107.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        /* News Ticker Styles */
+        .news-container {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 0;
+        }
+
+        .news-ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+
+        .news-ticker p {
+            color: rgb(252, 194, 4);
+            font-size: 24px;
+            margin-right: 40px;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Login Box Styles */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        .logi-box {
+            position: relative;
+            padding: 40px;
+            padding-top: 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 400px; /* Increased width */
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+        }
+
+        .logi-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images.jpg') no-repeat center center;
+            background-size: cover;
+            filter: blur(5px);
+            z-index: -1;
+        }
+
+        .logo {
+            width: 150px; /* Adjust size as needed */
+   
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .textbox {
+            margin-bottom: 20px;
+        }
+
+        .textbox input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .forgot-password {
+            display: block;
+            margin-top: 10px;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            color: #4CAF50;
+        }
+
+        .social-btns {
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .social-btn .social-logo {
+            width: 24px;
+            margin-right: 10px;
+        }
+
+        .fb {
+            background-color: #3b5998;
+            color: white;
+        }
+
+        .gmail {
+            background-color: #db4437;
+            color: white;
+        }
+
+        .social-btn:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- News Ticker Section -->
+    <div class="news-container">
+        <div class="news-ticker">
+            <p>Sales & Inventory Management.</p>
+            <p>Made by Didar.</p>
+            <p>Hasu Apa Software Ltd.</p>
+            <p>Sponsored by BNP.</p>
+        </div>
+    </div>
+
+    <!-- Login Form Section -->
+       
+    <div class="container">
+        <div class="logi-box">
+            <img src="pn.png" alt="Company Logo" class="logo">
+            <h2>Company Name</h2>
+            <form action="" method="POST">
+            <div class="textbox">
+                <input type="text" name="username" id="txtUsername" placeholder="Username" required>
+            </div>
+            <div class="textbox">
+                <input type="password" name="password" id="txtPassword" placeholder="Password" required>
+            </div>
+            <input type="submit" name="SignIn" value="SignIn" class="btn">
+        </form>
+            <a href="#" class="forgot-password">Forgot Password?</a>
+            <div class="social-btns">
+                <button class="social-btn fb">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"
+                     alt="Facebook Logo" class="social-logo"> Sign In with Facebook
+                </button>
+                <button class="social-btn gmail">
+                    <img src="mail.svg" alt="Gmail Logo" class="social-logo"> Sign In with Gmail
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+</html>
+
+

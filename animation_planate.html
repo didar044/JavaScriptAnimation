@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System with 8 Planets and Realistic Smoke</title>
+    <style>
+        body {
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .solar-system {
+            position: relative;
+            width: 700px;
+            height: 700px;
+        }
+
+        .sun {
+            width: 100px;
+            height: 100px;
+            background-color: yellow;
+            border-radius: 50%;
+            box-shadow: 0 0 50px white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Orbits */
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: orbit linear infinite;
+        }
+
+        .planet-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: orbit linear infinite;
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            top: 50%;
+            left: 0;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Smoke Trail Effect */
+        .smoke {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0.9;
+            filter: blur(4px);
+            animation: smoke-fade 4s linear infinite;
+        }
+
+        @keyframes smoke-fade {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(3); }
+            100% { opacity: 0; transform: scale(6); }
+        }
+
+        /* Orbit Sizes & Speeds */
+        .orbit.mercury { width: 120px; height: 120px; animation-duration: 4s; }
+        .orbit.venus   { width: 180px; height: 180px; animation-duration: 7s; }
+        .orbit.earth   { width: 260px; height: 260px; animation-duration: 10s; }
+        .orbit.mars    { width: 340px; height: 340px; animation-duration: 15s; }
+        .orbit.jupiter { width: 420px; height: 420px; animation-duration: 18s; }
+        .orbit.saturn  { width: 480px; height: 480px; animation-duration: 20s; }
+        .orbit.uranus  { width: 540px; height: 540px; animation-duration: 24s; }
+        .orbit.neptune { width: 600px; height: 600px; animation-duration: 28s; }
+
+        /* Planet Sizes & Colors */
+        .planet.mercury { width: 12px; height: 12px; background-color: gray; }
+        .planet.venus   { width: 20px; height: 20px; background-color: orange; }
+        .planet.earth   { width: 24px; height: 24px; background-color: blue; position: relative; }
+        .planet.mars    { width: 18px; height: 18px; background-color: red; }
+        .planet.jupiter { width: 40px; height: 40px; background-color: brown; }
+        .planet.saturn  { width: 35px; height: 35px; background-color: gold; }
+        .planet.uranus  { width: 30px; height: 30px; background-color: lightblue; }
+        .planet.neptune { width: 30px; height: 30px; background-color: darkblue; }
+
+        /* Moon Orbit */
+        .orbit.moon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: orbit 2.7s linear infinite;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .planet.moon {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+        }
+
+        /* Orbit Animation */
+        @keyframes orbit {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="solar-system">
+        <div class="sun"></div>
+
+        <div class="orbit mercury">
+            <div class="planet-container">
+                <div class="planet mercury" id="mercury"></div>
+            </div>
+        </div>
+
+        <div class="orbit venus">
+            <div class="planet-container">
+                <div class="planet venus" id="venus"></div>
+            </div>
+        </div>
+
+        <div class="orbit earth">
+            <div class="planet-container">
+                <div class="planet earth" id="earth">
+                    <div class="orbit moon">
+                        <div class="planet moon" id="moon"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="orbit mars">
+            <div class="planet-container">
+                <div class="planet mars" id="mars"></div>
+            </div>
+        </div>
+
+        <div class="orbit jupiter">
+            <div class="planet-container">
+                <div class="planet jupiter" id="jupiter"></div>
+            </div>
+        </div>
+
+        <div class="orbit saturn">
+            <div class="planet-container">
+                <div class="planet saturn" id="saturn"></div>
+            </div>
+        </div>
+
+        <div class="orbit uranus">
+            <div class="planet-container">
+                <div class="planet uranus" id="uranus"></div>
+            </div>
+        </div>
+
+        <div class="orbit neptune">
+            <div class="planet-container">
+                <div class="planet neptune" id="neptune"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createSmoke(planetId, color) {
+            const planet = document.getElementById(planetId);
+            if (!planet) return;
+
+            const smoke = document.createElement("div");
+            smoke.classList.add("smoke");
+            smoke.style.background = color;
+
+            const rect = planet.getBoundingClientRect();
+            smoke.style.left = `${rect.left + rect.width / 2}px`;
+            smoke.style.top = `${rect.top + rect.height / 2}px`;
+
+            document.body.appendChild(smoke);
+
+            setTimeout(() => { smoke.remove(); }, 4000); // Remove smoke after fading out
+        }
+
+        setInterval(() => {
+            createSmoke("mercury", "rgba(169, 169, 169, 0.8)");  // Gray smoke
+            createSmoke("venus", "rgba(255, 140, 0, 0.8)");      // Orange smoke
+            createSmoke("earth", "rgba(30, 144, 255, 0.8)");     // Blue smoke
+            createSmoke("mars", "rgba(255, 69, 0, 0.8)");        // Red smoke
+            createSmoke("jupiter", "rgba(139, 69, 19, 0.8)");    // Brown smoke
+            createSmoke("saturn", "rgba(255, 223, 0, 0.8)");     // Gold smoke
+            createSmoke("uranus", "rgba(173, 216, 230, 0.8)");   // Light blue smoke
+            createSmoke("neptune", "rgba(0, 0, 128, 0.8)");      // Dark blue smoke
+            createSmoke("moon", "rgba(255, 255, 224, 0.6)");     // Soft yellowish-white smoke
+        }, 150); // New smoke every 300ms for continuous trail
+    </script>
+</body>
+</html>

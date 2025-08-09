@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preloader Example</title>
+  <style>
+    /* Basic styling for the page */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+      color: white;
+      overflow: hidden; /* To prevent scrolling while preloader is active */
+      transition: background 1s ease-in-out;
+    }
+
+    /* Style the preloader */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    /* Preloader loader style (circle animation) */
+    .loader {
+      border: 8px solid #f3f3f3;
+      border-top: 8px solid #f39c12;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      animation: spin 1.5s linear infinite;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Animation for spinning */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Main content styles (initially hidden until preloader is gone) */
+    .content {
+      display: none;
+      text-align: center;
+      padding: 50px;
+      z-index: 10;
+      position: relative;
+      color: #fff;
+    }
+
+    /* Stylish heading */
+    h1 {
+      font-size: 3em;
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Stylish paragraph */
+    p {
+      font-size: 1.2em;
+      line-height: 1.5;
+      letter-spacing: 1px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Main Content (Hidden until the preloader is gone) -->
+  <div class="content">
+    <h1>Welcome to My Gorgeous Website!</h1>
+    <p>This is where you can find amazing content with a beautiful experience. Enjoy your visit!</p>
+  </div>
+
+  <script>
+    // Wait for the window to load completely, then hide the preloader
+    // window.addEventListener('load', () => {
+    //   const preloader = document.querySelector('.preloader');
+    //   const content = document.querySelector('.content');
+    //   preloader.style.display = 'none';
+    //   content.style.display = 'block';
+    //   document.body.style.overflow = 'auto'; // Enable scrolling after preloader is gone
+    // });
+  </script>
+</body>
+</html>

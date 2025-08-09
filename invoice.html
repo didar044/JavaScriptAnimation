@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Invoice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background-color: #f9fafb;
+        }
+        .invoice-container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .invoice-header {
+            text-align: center;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .invoice-header h2 {
+            margin: 0;
+            color: #333;
+        }
+        .invoice-header .company-info {
+            text-align: left;
+            
+        }
+        .invoice-header .company-info address {
+            margin: 0;
+        }
+        .invoice-header .company-info label {
+            display: block;
+            color: #555;
+        }
+        .invoice-header .invoice-title {
+            text-align: center;
+            
+            color: #007bff;
+        }
+        .invoice-details, .customer-details {
+            margin: 0px 0;
+        }
+        table {
+            width: 100%;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        th, td {
+            padding: 6px;
+            font-size: 14px;
+            border: 1px solid white;
+            
+        }
+     
+        th {
+            background-color: #f1f1f1;
+        }
+        .total {
+            text-align: right;
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 0px;
+            font-size: 14px;
+            color: #888;
+        }
+        .customer-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+        }
+        .customer-details label {
+            margin: 0px 0;
+            color: #555;
+        }
+        .action-buttons button {
+            margin-right: 15px;
+            background-color: #007bff;
+            color: white;
+            padding: 4px 7px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .action-buttons button:disabled {
+            background-color: #ddd;
+            cursor: not-allowed;
+        }
+        button[type="submit"] {
+            background-color: #28a745;
+            padding: 5px 7.5px;
+            font-size: 16px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button[type="submit"]:disabled {
+            background-color: #ddd;
+            cursor: not-allowed;
+        }
+        .invoice-header img {
+            max-width: 150px;
+            height: auto;
+        }
+        .customer-details input[type="text"], input[type="email"]{
+            padding: 4px;
+            margin: 4px 0;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        input[type="number"] {
+            padding: 4px;
+            margin: 5px 0;
+            width: 100px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        /* No borders for Item, Quantity, Price inputs */
+        .product-name, .product-quantity, .product-price {
+            padding: 4px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 5px;
+            border: none;
+            background-color: #f9fafb;
+        }
+       
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="invoice-header">
+            <div>
+                <img src="" alt="Company Logo">
+            </div>
+            <div class="company-info" style="text-align: center;">
+                <h2>Retail Shop</h2>
+                <address>
+                    123 Main Street
+                    Springfield
+                    United States
+                </address>
+                <label>+08801974552</label>
+                <label>abc@gmail.com</label>
+            </div>
+            <div class="invoice-title">
+                <h2>Invoice</h2>
+            </div>
+        </div>
+        <form id="invoice-form">
+            <div style="display: flex; justify-content: space-between;">
+                <div class="customer-details">
+                    <h3>Customer Details</h3>
+                    <label>Name: <input type="text" id="customer-name" width="20px"></label>
+                    <label>Email: <input type="email" id="customer-email"></label>
+                    <label>Phone: <input type="text" id="customer-phone"></label>
+                </div>
+                <div style="margin-top: 40px; text-align: right;">
+                    <p>Invoice Number: <strong id="invoice-number">INV-00001</strong></p>
+                    <p>Date: <strong id="invoice-date"></strong></p>
+                    <p>Time: <strong id="invoice-time"></strong></p>
+                    
+                </div>
+            </div>
+
+            <div class="invoice-details">
+                <h3>Purchased Products</h3>
+                <table id="product-table">
+                    <tr style="text-align: center;">
+                        <th style="width: 80px;">S/N</th> <!-- Serial Number Column -->
+                        <th style="width: 120px;">Item</th>
+                        <th style="width: 50px;">Quantity</th>
+                        <th style="width: 100px;">Price</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </table>
+
+                <div class="action-buttons">
+                    <button type="button" onclick="addProduct()">Add Product</button>
+                    <button type="button" onclick="clearProducts()">Clear All</button>
+                </div>
+
+                <p class="total">Subtotal: $<span id="subtotal">0.00</span></p>
+                <label>Discount (%): <input type="number" id="discount" value="0" min="0" max="100" step="0.01" onchange="updateTotals()"></label>
+                <p class="total">Discount Amount: $<span id="discount-amount">0.00</span></p>
+                <label>VAT (%): <input type="number" id="vat" value="10" min="0" step="0.01" onchange="updateTotals()"></label>
+                <p class="total">VAT Amount: $<span id="vat-amount">0.00</span></p>
+                <p class="total">Grand Total: $<span id="grand-total">0.00</span></p>
+
+                <button type="submit">Generate Invoice</button>
+            </div>
+        </form>
+
+        <div class="footer">
+            <p>Thank you for shopping with us!</p>
+        </div>
+    </div>
+
+    <script>
+        let productCount = 0;  // To keep track of the serial number for products
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById("invoice-time").innerText = now.toLocaleTimeString();
+        }
+        updateTime();
+        setInterval(updateTime, 1000); // Updates every second
+
+        let invoiceNumber = localStorage.getItem("invoiceNumber") || 1;
+
+        function updateInvoiceNumber() {
+            document.getElementById("invoice-number").innerText = `INV-${invoiceNumber.toString().padStart(5, '0')}`;
+            localStorage.setItem("invoiceNumber", invoiceNumber);
+            invoiceNumber++;
+        }
+
+        document.getElementById("invoice-date").innerText = new Date().toLocaleDateString();
+        updateInvoiceNumber();
+
+        function addProduct() {
+            const table = document.getElementById("product-table");
+            const row = table.insertRow(-1);
+
+            productCount++;  // Increment serial number
+            row.innerHTML = `
+                <td>${productCount}</td> <!-- Serial Number -->
+                <td><input type="text" class="product-name"></td>
+                <td><input type="number" class="product-quantity" value="1" min="1"></td>
+                <td><input type="number" class="product-price" value="0" min="0" step="0.01"></td>
+                <td class="product-total">$0.00</td>
+                <td><button type="button" onclick="removeProduct(this)">Remove</button></td>
+            `;
+            updateTotals();
+            toggleButtons();
+        }
+
+        function removeProduct(button) {
+            const row = button.parentElement.parentElement;
+            row.remove();
+            productCount--;  // Decrease product count when a product is removed
+            updateSerialNumbers();  // Update serial numbers after removal
+            updateTotals();
+            toggleButtons();
+        }
+
+        function updateSerialNumbers() {
+            const rows = document.querySelectorAll("#product-table tr");
+            let serial = 1;  // Start the serial number from 1
+            rows.forEach((row, index) => {
+                if (index === 0) return;  // Skip the header row
+                row.cells[0].innerText = serial++;  // Update serial number
+            });
+        }
+
+        function clearProducts() {
+            const table = document.getElementById("product-table");
+            table.innerHTML = `
+                <tr>
+                    <th>S/N</th>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            `;
+            updateTotals();
+            toggleButtons();
+        }
+
+        function updateTotals() {
+            let subtotal = 0;
+            document.querySelectorAll("#product-table tr").forEach((row, index) => {
+                if (index === 0) return;
+                const quantity = parseFloat(row.querySelector(".product-quantity").value);
+                const price = parseFloat(row.querySelector(".product-price").value);
+                const total = quantity * price;
+                row.querySelector(".product-total").innerText = `$${total.toFixed(2)}`;
+                subtotal += total;
+            });
+
+            const discountRate = parseFloat(document.getElementById("discount").value) || 0;
+            const discountAmount = (discountRate / 100) * subtotal;
+
+            const vatRate = parseFloat(document.getElementById("vat").value) || 0;
+            const vatAmount = ((subtotal - discountAmount) * vatRate) / 100;
+
+            const grandTotal = subtotal - discountAmount + vatAmount;
+
+            document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+            document.getElementById("discount-amount").innerText = discountAmount.toFixed(2);
+            document.getElementById("vat-amount").innerText = vatAmount.toFixed(2);
+            document.getElementById("grand-total").innerText = grandTotal.toFixed(2);
+        }
+
+        document.getElementById("invoice-form").addEventListener("input", updateTotals);
+
+        document.getElementById("invoice-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Invoice generated successfully!");
+            updateInvoiceNumber();
+        });
+
+        function toggleButtons() {
+            const table = document.getElementById("product-table");
+            const hasProducts = table.rows.length > 1;
+            document.querySelector("button[type='button']:nth-of-type(2)").disabled = !hasProducts;
+            document.querySelector("button[type='submit']").disabled = !hasProducts;
+        }
+    </script>
+</body>
+</html>
